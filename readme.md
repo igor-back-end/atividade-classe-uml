@@ -1,55 +1,69 @@
-Simulador de Sistema Bancário
+# Sistema Bancário Simples em Python
 
-Este é um projeto simples em Python que simula as operações básicas de um sistema bancário. Ele utiliza conceitos de Programação Orientada a Objetos (POO), incluindo classes, herança e classes abstratas, para gerenciar contas bancárias.
+Este é um projeto de simulação de um sistema bancário, desenvolvido em Python com foco em Programação Orientada a Objetos.
 
-Funcionalidades
+A aplicação é executada via terminal (CLI) e permite ao usuário gerenciar múltiplas instituições bancárias (múltiplos bancos), onde cada instituição gerencia seu próprio conjunto de contas de clientes.
 
-O sistema permite ao usuário realizar as seguintes operações através de um menu interativo no terminal:
+## Funcionalidades Principais
 
-1. Cadastrar uma conta: Cria uma nova conta corrente para um titular com um CPF. O número da conta é gerado automaticamente.
+O sistema agora suporta dois níveis de gerenciamento:
 
-2. Procurar uma conta: Busca e exibe os detalhes de uma conta existente pelo seu número.
+### 1. Nível de Sistema (Gerenciamento de Bancos)
+* **Múltiplos Bancos:** O sistema pode gerenciar uma lista de vários bancos (instâncias da classe `BancoLista`).
+* **Criação Dinâmica de Bancos:** Permite criar uma nova instituição bancária em tempo de execução.
+* **Seleção de Banco:** O usuário pode escolher em qual banco deseja realizar as operações.
 
-3. Debitar (Sacar): Retira um valor do saldo de uma conta, com verificação de saldo insuficiente.
+### 2. Nível de Banco (Gerenciamento de Contas)
+Uma vez que um banco é selecionado, o usuário pode:
+* **Cadastrar Contas:** Criar novas contas (atualmente `ContaCorrente`) para titulares.
+* **Operações Financeiras:**
+    * **Creditar (Depositar):** Adicionar fundos a uma conta.
+    * **Debitar (Sacar):** Retirar fundos de uma conta, com verificação de saldo.
+    * **Consultar Saldo:** Verificar o saldo atual de uma conta.
+* **Transferência Interna:** Transferir valores entre duas contas *dentro do mesmo banco*.
+* **Busca de Contas:** Localizar uma conta pelo seu número de identificação.
 
-4. Creditar (Depositar): Adiciona um valor ao saldo de uma conta.
+## Estrutura do Projeto
 
-5. Transferir: Move um valor de uma conta de origem para uma conta de destino, com verificação de existência das contas e saldo.
+O código é modularizado em quatro arquivos principais para melhor organização:
 
-6. Consultar saldo: Exibe o saldo atual de uma conta específica.
+* **`main.py`**
+    * É o ponto de entrada da aplicação (o arquivo que você deve executar).
+    * Contém a lógica do menu principal para selecionar, criar ou sair de um banco.
+    * Gerencia a lista de todas as instâncias de `BancoLista`.
+    * Contém a função `menu_operacoes()`, que é o menu secundário para operar dentro de um banco selecionado.
 
-7. Sair: Encerra a aplicação.
+* **`bancolista.py`**
+    * Define a classe `BancoLista`.
+    * Cada instância desta classe representa uma instituição bancária (ex: "Banco Digital", "Banco Tradicional").
+    * Responsável por gerenciar sua própria lista de contas (`self.contas`).
+    * Contém os métodos para as operações financeiras (cadastrar, debitar, creditar, etc.).
 
-Estrutura do Projeto
+* **`conta.py`**
+    * Define a classe base abstrata `Conta`.
+    * Contém os atributos e métodos comuns a todos os tipos de conta (número, titular, saldo, métodos de debitar e creditar).
+    * Gerencia o contador global de números de conta (`_contador_numero`).
 
-O código é estruturado em torno de três classes principais e uma função de execução:
+* **`contacorrente.py`**
+    * Define a classe `ContaCorrente`.
+    * Herda da classe `Conta`, representando um tipo específico de conta.
 
-Conta(ABC)
--Uma classe abstrata que serve como modelo base para todos os tipos de conta.
--Atributos: _titular, _cpf, _numero, _tipoDeConta, _saldo.
--Métodos: creditar(valor), debitar(valor), get_saldo(), get_numero().
--Utiliza um contador de classe (_contador_numero) para garantir que cada conta tenha um número único.
+## Como Executar
 
-ContaCorrente(Conta)
--Uma classe filha que herda de Conta.
--Representa uma conta do tipo "corrente".
+1.  Certifique-se de que você tem o Python 3 instalado.
+2.  Coloque todos os quatro arquivos (`main.py`, `bancolista.py`, `conta.py`, `contacorrente.py`) no mesmo diretório.
+3.  Abra um terminal ou prompt de comando nesse diretório.
+4.  Execute o arquivo `main.py`:
 
-Banco
--A classe principal que gerencia todas as contas e orquestra as operações.
--Atributos: contas (uma lista que armazena todas as instâncias de Conta).
--Métodos: cadastrar(conta), procurar_conta(numero), debitar(numero, valor), creditar(numero, valor), transferir(origem, destino, valor), consultar_saldo(numero).
+    ```bash
+    python main.py
+    ```
 
-main()
--A função que executa o loop principal do programa, exibindo o menu de opções e capturando a entrada do usuário para interagir com a classe Banco.
+5.  Siga as instruções apresentadas no terminal para criar e gerenciar seus bancos e contas.
 
-Como Executar
+## Próximos Passos (Possíveis Melhorias)
 
-Pré-requisitos
--Ter o Python 3 instalado em seu sistema.
-
-Passos
-1. Salve o código em um arquivo com a extensão .py (por exemplo, banco.py).
-2. Abra um terminal ou prompt de comando.
-3. Navegue até o diretório onde você salvou o arquivo.
-4. Execute o script com o seguinte comando: python banco.py
-5. Siga as instruções apresentadas no menu do terminal.
+* **Persistência de Dados:** Implementar uma forma de salvar e carregar os bancos e contas (ex: em arquivos JSON ou SQLite) para que os dados não sejam perdidos ao fechar o programa.
+* **Transferência Inter-bancária:** Criar uma funcionalidade no `main.py` para permitir transferências entre contas de bancos diferentes.
+* **Numeração de Contas por Banco:** Mover a lógica de `_contador_numero` da classe `Conta` para dentro da classe `BancoLista`, para que cada banco tenha sua própria sequência de números de conta (ex: "Conta 1" no Banco A e "Conta 1" no Banco B).
+* **Novos Tipos de Conta:** Criar outras classes que herdem de `Conta`, como `ContaPoupanca` (com um método para
